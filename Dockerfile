@@ -37,6 +37,9 @@ RUN sed -i 's|/var/www/html|/var/www/html|g' /etc/apache2/sites-available/000-de
 # Enable Apache rewrite module
 RUN a2enmod rewrite
 
+# Switch off the Apache status module
+RUN a2dismod -f status
+
 # Configure Apache security settings (OWASP protection)
 RUN { \
     echo "<Directory /var/www/html>"; \
